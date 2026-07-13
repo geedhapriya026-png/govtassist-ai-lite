@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GovtAssist AI Lite | Find Government Schemes Easily</title>
+  <meta name="description" content="GovtAssist AI Lite helps citizens search government schemes, check eligibility, and get quick answers via an AI-style assistant." />
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVIGATION BAR ===================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">🏛️</span> GovtAssist <span class="logo-accent">AI Lite</span>
+      </a>
+
+      <!-- Mobile menu toggle button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="#schemes">Schemes</a>
+        <a href="#eligibility">Eligibility</a>
+        <a href="#chatbot">AI Assistant</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <!-- Dark/Light mode toggle -->
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark and light mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Smart Guide to <span class="highlight">Government Schemes</span></h1>
+      <p>Search schemes, check your eligibility, and get instant answers — all in one simple, friendly platform.</p>
+      <div class="hero-buttons">
+        <a href="#schemes" class="btn btn-primary">Explore Schemes</a>
+        <a href="#chatbot" class="btn btn-secondary">Ask AI Assistant</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card floating">📄 Scheme Info</div>
+      <div class="hero-card floating delay-1">✅ Eligibility</div>
+      <div class="hero-card floating delay-2">🤖 AI Help</div>
+    </div>
+  </section>
+
+  <!-- ===================== STATS STRIP ===================== -->
+  <section class="stats">
+    <div class="stat-item">
+      <h2>500+</h2>
+      <p>Government Schemes</p>
+    </div>
+    <div class="stat-item">
+      <h2>28</h2>
+      <p>States Covered</p>
+    </div>
+    <div class="stat-item">
+      <h2>24/7</h2>
+      <p>AI Assistance</p>
+    </div>
+    <div class="stat-item">
+      <h2>100%</h2>
+      <p>Free to Use</p>
+    </div>
+  </section>
+
+  <!-- ===================== SCHEME SEARCH SECTION ===================== -->
+  <section id="schemes" class="section">
+    <h2 class="section-title">Government Scheme Search</h2>
+    <p class="section-subtitle">Search by scheme name, category, or keyword to find relevant government schemes.</p>
+
+    <div class="search-box">
+      <input type="text" id="schemeSearchInput" placeholder="Try 'farmer', 'education', 'health'..." />
+      <button id="schemeSearchBtn" class="btn btn-primary">Search</button>
+    </div>
+
+    <!-- Filter buttons -->
+    <div class="filter-chips" id="filterChips">
+      <button class="chip active" data-category="all">All</button>
+      <button class="chip" data-category="agriculture">Agriculture</button>
+      <button class="chip" data-category="education">Education</button>
+      <button class="chip" data-category="health">Health</button>
+      <button class="chip" data-category="housing">Housing</button>
+      <button class="chip" data-category="employment">Employment</button>
+    </div>
+
+    <!-- Results are injected here by script.js -->
+    <div class="card-grid" id="schemeResults"></div>
+  </section>
+
+  <!-- ===================== ELIGIBILITY CHECKER ===================== -->
+  <section id="eligibility" class="section alt-bg">
+    <h2 class="section-title">Eligibility Checker</h2>
+    <p class="section-subtitle">Answer a few quick questions to see which scheme categories you may qualify for.</p>
+
+    <form id="eligibilityForm" class="eligibility-form">
+      <div class="form-group">
+        <label for="ageInput">Your Age</label>
+        <input type="number" id="ageInput" min="0" max="120" placeholder="e.g. 25" required />
+      </div>
+
+      <div class="form-group">
+        <label for="incomeInput">Annual Family Income (₹)</label>
+        <input type="number" id="incomeInput" min="0" placeholder="e.g. 200000" required />
+      </div>
+
+      <div class="form-group">
+        <label for="occupationInput">Occupation</label>
+        <select id="occupationInput" required>
+          <option value="">-- Select --</option>
+          <option value="student">Student</option>
+          <option value="farmer">Farmer</option>
+          <option value="unemployed">Unemployed</option>
+          <option value="self-employed">Self-Employed</option>
+          <option value="salaried">Salaried</option>
+          <option value="senior-citizen">Senior Citizen</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Check Eligibility</button>
+    </form>
+
+    <!-- Eligibility result is injected here -->
+    <div id="eligibilityResult" class="eligibility-result"></div>
+  </section>
+
+  <!-- ===================== WHY CHOOSE US ===================== -->
+  <section class="section">
+    <h2 class="section-title">Why Use GovtAssist AI Lite?</h2>
+    <div class="card-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3>Easy Search</h3>
+        <p>Quickly find schemes relevant to your needs using simple keywords or categories.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✅</div>
+        <h3>Instant Eligibility</h3>
+        <p>Get a quick idea of what you may qualify for — no paperwork required.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤖</div>
+        <h3>AI Assistant</h3>
+        <p>Chat with our built-in assistant for quick answers to common questions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Fully responsive design that works great on any device, anywhere.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h3>GovtAssist AI Lite</h3>
+        <p>A simple, friendly platform to help citizens discover and understand government schemes.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">📘</a>
+          <a href="#" aria-label="Twitter">🐦</a>
+          <a href="#" aria-label="Instagram">📸</a>
+          <a href="#" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+    </div>
+    <p class="footer-bottom">© 2026 GovtAssist AI Lite. Built for demonstration purposes only. Not an official government website.</p>
+  </footer>
+
+  <!-- ===================== CHATBOT WIDGET ===================== -->
+  <div id="chatbot" class="chatbot-widget">
+    <button id="chatbotToggle" class="chatbot-toggle" aria-label="Open AI Assistant chat">💬</button>
+
+    <div id="chatbotWindow" class="chatbot-window hidden">
+      <div class="chatbot-header">
+        <span>🤖 AI Assistant</span>
+        <button id="chatbotClose" aria-label="Close chat">✖</button>
+      </div>
+      <div id="chatbotMessages" class="chatbot-messages">
+        <div class="bot-msg">👋 Hi! I'm your GovtAssist AI helper. Ask me about schemes, eligibility, or how this site works.</div>
+      </div>
+      <div class="chatbot-input-area">
+        <input type="text" id="chatbotInput" placeholder="Type your question..." />
+        <button id="chatbotSend" aria-label="Send message">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
